@@ -22,3 +22,5 @@ Route::middleware([
         return Inertia::render('Dashboard');
     })->name('dashboard');
 });
+
+Route::get('/tracks', [\App\Http\Controllers\TrackController::class, 'index'])->name('tracks.index');

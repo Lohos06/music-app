@@ -18,7 +18,7 @@ class TrackFactory extends Factory
     public function definition(): array
     {
         return [
-            'uuid' => 'trk' . fake()->uuid(),
+            'uuid' => 'trk-' . fake()->uuid(),
             'title' => fake()->sentence(),
             'artist' => fake()->name(),
             'music' => "tracks/musics/test.mp3",
