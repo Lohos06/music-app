@@ -1,17 +1,26 @@
 <template>
-    <h1>Mes musiques</h1>
-    <ul>
-        <li v-for="track in tracks" :key="track.id">
-            {{ track.title }} - {{ track.artist }}
-        </li>
-    </ul>
+    <MusicLayout>
+        <template #title>Mes musiques</template>
+        <template #content>
+            <ul>
+                <li v-for="track in tracks" :key="track.id">
+                    {{ track.title }} - {{ track.artist }}
+                </li>
+            </ul>
+        </template>
+    </MusicLayout>
 </template>
 
 <script>
-    export default {
+    import MusicLayout from '@/Layouts/MusicLayout.vue';
+    export default {    
         name:'Index',
         props: {
             tracks: Array
+        },
+        components: {
+            MusicLayout
         }
     }
+
 </script>
