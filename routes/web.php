@@ -24,3 +24,6 @@ Route::middleware([
 });
 
 Route::get('/tracks', [\App\Http\Controllers\TrackController::class, 'index'])->name('tracks.index');
+
+Route::get('/tracks/create', [\App\Http\Controllers\TrackController::class, 'create'])->name('tracks.create');
+Route::post('/tracks', [\App\Http\Controllers\TrackController::class, 'store'])->name('tracks.store');

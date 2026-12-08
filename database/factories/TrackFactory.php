@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Track;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
 /**
  * @extends Factory<Track>
@@ -18,7 +19,7 @@ class TrackFactory extends Factory
     public function definition(): array
     {
         return [
-            'uuid' => 'trk-' . fake()->uuid(),
+            'uuid' => 'trk-' . Str::uuid(),
             'title' => fake()->sentence(),
             'artist' => fake()->name(),
             'music' => "tracks/musics/test.mp3",

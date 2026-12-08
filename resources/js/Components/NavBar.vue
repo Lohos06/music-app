@@ -7,7 +7,12 @@
                 <li><Link 
                     :href="route('tracks.index')"
                     :class="[route().current('tracks.index') ? 'text-blue-500' : '']">
-                    Liste
+                    Mes Musiques
+                </Link></li>
+                <li><Link 
+                    :href="route('tracks.create')"
+                    :class="[route().current('tracks.create') ? 'text-blue-500' : '']">
+                    Creer une musique
                 </Link></li>
             </ul>
 

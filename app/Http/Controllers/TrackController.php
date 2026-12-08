@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use Inertia\Inertia;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use App\Models\Track;
 
 class TrackController extends Controller
@@ -14,5 +15,34 @@ class TrackController extends Controller
         return Inertia::render('Tracks/Index', [
             'tracks' => $tracks,
         ]);
+    }
+
+    public function create()
+    {
+        return Inertia::render('Tracks/Create');
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'artist' => 'required|string|max:255',
+            'music' => 'required|file|mimes:mp3,wav,ogg|max:10240', // 10MB
+            'image' => 'nullable|image|max:2048',
+        ]);
+
+        $uuid = 'trk-' . Str::uuid();
+        $musicPath = $request->file('music')->storeAs('tracks/musics', $uuid . '.' . $request->file('music')->getClientOriginalExtension());
+        $imagePath = $request->file('image') ? $request->file('image')->storeAs('tracks/images', $uuid . '.' . $request->file('image')->getClientOriginalExtension()) : null;
+        
+        Track::create([
+            'uuid' => $uuid,
+            'title' => $request->title,
+            'artist' => $request->artist,
+            'music' => $musicPath,
+            'image' => $imagePath,
+        ]);
+
+        return redirect()->route('tracks.index')->with('success', 'Track added successfully!');
     }
 }

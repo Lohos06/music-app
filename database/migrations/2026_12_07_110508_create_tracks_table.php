@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('title');
             $table->string('artist');
             $table->string('music');
-            $table->string('image');
+            $table->string('image')->nullable();
             $table->boolean('display')->default(true);
             $table->integer('plays_count')->default(0);
         });
