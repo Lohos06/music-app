@@ -11,7 +11,7 @@ class TrackController extends Controller
 {
     public function index()
     {
-        $tracks = Track::all();
+        $tracks = Track::where('display', true)->orderby('created_at', 'desc')->get();
         return Inertia::render('Tracks/Index', [
             'tracks' => $tracks,
         ]);
@@ -44,5 +44,12 @@ class TrackController extends Controller
         ]);
 
         return redirect()->route('tracks.index')->with('success', 'Track added successfully!');
+    }
+
+    public function edit(Track $track)
+    {
+        return Inertia::render('Tracks/Edit', [
+            'track' => $track,
+        ]);
     }
 }

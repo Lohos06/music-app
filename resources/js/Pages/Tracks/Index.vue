@@ -2,10 +2,17 @@
     <MusicLayout>
         <template #title>Mes musiques</template>
         <template #content>
+            <input
+                v-model="search"
+                type="search"
+                placeholder="Rechercher une musique..."
+                class="w-full p-2 mb-4 border border-gray-300 rounded-lg"
+            >
             <Track 
-                v-for="track in tracks" 
+                v-for="track in filteredTracks" 
                 :key="track.uuid" 
                 :track="track" 
+                @play="handlePlay"
             />
         </template>
     </MusicLayout>
@@ -22,6 +29,48 @@
         components: {
             MusicLayout,
             Track
+        },
+        data() {
+            return {
+                audio: null,
+                currentTrack: null,
+                search: ''
+            }
+        },
+        computed: {
+            filteredTracks() {
+                return this.tracks.filter(
+                    track => 
+                    track.title.toLowerCase().includes(this.search.toLowerCase()) 
+                    || track.artist.toLowerCase().includes(this.search.toLowerCase())
+                );
+            }
+        },
+        methods: {
+            handlePlay(track) {
+
+                const link = '/storage/' + track.music;
+
+                if (!this.currentTrack) {
+                    this.audio = new Audio(link);
+                    this.audio.play();
+                } else if (this.currentTrack !== track.uuid) {
+                    this.audio.pause();
+                    this.audio.src = link;
+                    this.audio.play();
+                } else if (this.audio.paused) {
+                    this.audio.play();
+                } else {
+                    this.audio.pause();
+                }
+                    
+                this.currentTrack = track.uuid;
+            }
+        },
+        unmounted() {
+            if (this.audio) {
+                this.audio.pause();
+            }
         }
     }
 

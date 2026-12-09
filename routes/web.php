@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Foundation\Application;
+use \App\Http\Controllers\TrackController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -23,7 +24,10 @@ Route::middleware([
     })->name('dashboard');
 });
 
-Route::get('/tracks', [\App\Http\Controllers\TrackController::class, 'index'])->name('tracks.index');
+Route::get('/tracks', [TrackController::class, 'index'])->name('tracks.index');
 
-Route::get('/tracks/create', [\App\Http\Controllers\TrackController::class, 'create'])->name('tracks.create');
-Route::post('/tracks', [\App\Http\Controllers\TrackController::class, 'store'])->name('tracks.store');
+Route::get('/tracks/create', [TrackController::class, 'create'])->name('tracks.create');
+Route::post('/tracks', [TrackController::class, 'store'])->name('tracks.store');
+
+Route::get('/tracks/{track}/edit', [TrackController::class, 'edit'])->name('tracks.edit');
+Route::put('/tracks/{track}', [TrackController::class, 'update'])->name('tracks.update');
