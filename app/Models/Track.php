@@ -19,6 +19,11 @@ class Track extends Model
         'plays_count',
     ];
 
+    public function playlists()
+    {
+        return $this->belongsToMany(Playlist::class);
+    }
+
     public function getRouteKeyName() {
         return 'uuid';
     }

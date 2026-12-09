@@ -2,16 +2,14 @@
 <template #track>
     <div class="group flex items-center gap-5 p-4 bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:border-gray-300 transition-all duration-200">
 
-        <!-- Pochette -->
         <div class="relative shrink-0">
             <img
-                :src="'storage/' + track.image"
+                :src="'/storage/' + track.image"
                 :alt="track.title"
                 class="w-16 h-16 rounded-lg object-cover shadow-sm"
             >
         </div>
 
-        <!-- Informations -->
         <div class="flex-1 min-w-0">
             <h2 class="font-semibold text-gray-900 truncate text-base">
                 {{ track.title }}
@@ -27,14 +25,23 @@
         <!-- Lecteur -->
         <button
             @click="play()"
-            class="shrink-0 w-12 h-12 flex items-center justify-center rounded-full bg-indigo-600 text-white hover:bg-indigo-700 hover:scale-105 transition-all"
-        >
+            class="shrink-0 w-12 h-12 flex items-center justify-center rounded-full bg-indigo-600 text-white hover:bg-indigo-700 hover:scale-105 transition-all">
             ▶
         </button>
 
-    <Link :href="route('tracks.edit', { track: track.uuid })">
-        Modifier
-    </Link>
+        <Link 
+            :href="route('tracks.edit', { track: track })">
+            Modifier
+        </Link>
+
+        <Link
+            :href="route('tracks.destroy', { track: track })"
+            method="delete"
+            as="button"
+            preserve-scroll
+            class="text-red-600 hover:text-red-800">
+            Supprimer
+        </Link>
 
     </div>
 </template>

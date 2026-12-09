@@ -1,6 +1,10 @@
 <template>
     <MusicLayout>
         <template #title>Mes musiques</template>
+        <template #action>
+            <Link :href="route('tracks.create')" class="px-4 py-2 bg-black text-white rounded">
+                Créer une musique
+            </Link></template>
         <template #content>
             <input
                 v-model="search"
@@ -21,6 +25,7 @@
 <script>
     import MusicLayout from '@/Layouts/MusicLayout.vue';
     import Track from '@/Components/Track.vue';
+    import { Link } from '@inertiajs/vue3';
     export default {    
         name:'Index',
         props: {
@@ -28,7 +33,8 @@
         },
         components: {
             MusicLayout,
-            Track
+            Track,
+            Link
         },
         data() {
             return {

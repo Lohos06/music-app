@@ -36,8 +36,6 @@
             </form>
         </template>
     </MusicLayout>
-
-    {{ form }}
 </template>
 
 <script>

@@ -52,4 +52,51 @@ class TrackController extends Controller
             'track' => $track,
         ]);
     }
+
+    public function update(Request $request, Track $track)
+    {
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'artist' => 'required|string|max:255',
+            'music' => 'nullable|file|mimes:mp3,wav,ogg|max:10240', // 10MB
+            'image' => 'nullable|image|max:2048',
+        ]);
+
+        if ($request->hasFile('music')) {
+            $uuid = $track->uuid;
+            $musicPath = $request->file('music')->storeAs('tracks/musics', $uuid . '.' . $request->file('music')->getClientOriginalExtension());
+            $track->music = $musicPath;
+        }
+
+        if ($request->hasFile('image')) {
+            $uuid = $track->uuid;
+            $imagePath = $request->file('image')->storeAs('tracks/images', $uuid . '.' . $request->file('image')->getClientOriginalExtension());
+            $track->image = $imagePath;
+        }
+
+        $track->title = $request->title;
+        $track->artist = $request->artist;
+        $track->save();
+
+        return redirect()->route('tracks.index')->with('success', 'Track updated successfully!');
+    }
+
+    public function destroy(Track $track)
+    {
+        $track->delete();
+        return redirect()->route('tracks.index')->with('success', 'Track deleted successfully!');
+    }
+
+    public function search(Request $request)
+    {
+        $query = $request->input('query');
+        $tracks = Track::where('title', 'like', '%' . $query . '%')
+            ->orWhere('artist', 'like', '%' . $query . '%')
+            ->get();
+
+        return Inertia::render('Tracks/Index', [
+            'tracks' => $tracks,
+            'searchQuery' => $query,
+        ]);
+    }
 }
