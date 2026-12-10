@@ -1,41 +1,39 @@
 <template>
-    <MusicLayout>
-        <template #title>Modifier le Morceau - {{ track.title }}</template>
-        <template #content>
-            <form @submit.prevent="submit()" class="flex flex-col gap-4">
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label for="title">Titre</label>
-                        <input 
-                            id="title" 
-                            v-model="form.title" 
-                            type="text" 
-                            required 
-                            :class="{ 'border-red-500': form.errors.title }"
-                            class="w-full border rounded px-3 py-2"
-                        >
-                        <div class="text-red-500 text-sm">{{ form.errors.title }}</div>
-                    </div>
-                    <div>
-                        <label for="artist">Artiste</label>
-                        <input id="artist" v-model="form.artist" type="text" required class="w-full border rounded px-3 py-2">
-                    </div>
-                </div>
-
+    <div>
+        <h1>Modifier le Morceau - {{ track.title }}</h1>
+        <form @submit.prevent="submit()" class="flex flex-col gap-4">
+            <div class="grid grid-cols-2 gap-4">
                 <div>
-                    <label for="music">Fichier audio</label>
-                    <input id="music" type="file" accept="audio/*" @input="form.music = $event.target.files[0]">
+                    <label for="title">Titre</label>
+                    <input 
+                        id="title" 
+                        v-model="form.title" 
+                        type="text" 
+                        required 
+                        :class="{ 'border-red-500': form.errors.title }"
+                        class="w-full border rounded px-3 py-2"
+                    >
+                    <div class="text-red-500 text-sm">{{ form.errors.title }}</div>
                 </div>
-
                 <div>
-                    <label for="image">Pochette</label>
-                    <input id="image" type="file" accept="image/*" @input="form.image = $event.target.files[0]">
+                    <label for="artist">Artiste</label>
+                    <input id="artist" v-model="form.artist" type="text" required class="w-full border rounded px-3 py-2">
                 </div>
+            </div>
 
-                <button type="submit" class="px-4 py-2 bg-black text-white rounded">Modifier le morceau</button>
-            </form>
-        </template>
-    </MusicLayout>
+            <div>
+                <label for="music">Fichier audio</label>
+                <input id="music" type="file" accept="audio/*" @input="form.music = $event.target.files[0]">
+            </div>
+
+            <div>
+                <label for="image">Pochette</label>
+                <input id="image" type="file" accept="image/*" @input="form.image = $event.target.files[0]">
+            </div>
+
+            <button type="submit" class="px-4 py-2 bg-black text-white rounded">Modifier le morceau</button>
+        </form>
+    </div>
 </template>
 
 <script>
@@ -43,11 +41,8 @@
     import MusicLayout from '@/Layouts/MusicLayout.vue'
 
     export default {
-        name: 'Create',
-
-        components: {
-            MusicLayout
-        },
+        name: 'Edit',
+        layouy: MusicLayout,
 
         props: {
             track: Object
