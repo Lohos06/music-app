@@ -1,5 +1,9 @@
 <template #track>
-    <div class="group flex items-center gap-5 p-4 bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:border-gray-300 transition-all duration-200">
+    <div
+        class="group flex items-center gap-5 p-4 rounded-xl border shadow-sm transition-all duration-200"
+        :class="currentTrackUuid === track.uuid && isPlaying
+            ? 'bg-indigo-50 border-indigo-400 shadow-md'
+            : 'bg-white border-gray-200 hover:shadow-md hover:border-gray-300'">
         <div class="relative shrink-0">
             <img
                 :src="'/storage/' + track.image"
@@ -7,7 +11,14 @@
                 class="w-16 h-16 rounded-lg object-cover shadow-sm">
         </div>
         <div class="flex-1 min-w-0">
-            <h2 class="font-semibold text-gray-900 truncate text-base">{{ track.title }}</h2>
+            <div class="flex items-center gap-2">
+                <h2 class="font-semibold text-gray-900 truncate text-base">{{ track.title }}</h2>
+                <span
+                    v-if="currentTrackUuid === track.uuid && isPlaying"
+                    class="shrink-0 text-xs font-medium text-indigo-600">
+                    En lecture
+                </span>
+            </div>
             <p class="text-sm text-gray-500 truncate mt-1">{{ track.artist }}</p>
             <p class="text-xs text-gray-400 mt-2">{{ track.plays_count }} écoutes</p>
         </div>
