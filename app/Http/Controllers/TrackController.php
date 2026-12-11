@@ -6,6 +6,7 @@ use Inertia\Inertia;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use App\Models\Track;
+use Illuminate\Support\Facades\Auth;
 
 class TrackController extends Controller
 {
@@ -14,6 +15,7 @@ class TrackController extends Controller
         $tracks = Track::where('display', true)->orderby('created_at', 'desc')->get();
         return Inertia::render('Tracks/Index', [
             'tracks' => $tracks,
+            'isAdmin' => Auth::user()?->admin ?? false,
         ]);
     }
 

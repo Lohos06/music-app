@@ -7,6 +7,7 @@ use App\Models\ApiKey;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class ApiKeyController extends Controller
 {
@@ -29,15 +30,20 @@ class ApiKeyController extends Controller
             'name' => 'required|string|max:255',
         ]);
 
+        $uuid = 'apk-' . Str::uuid();
+        $key = Str::random(64);
+        $hash = Hash::make($key);
+        $fullKey = $uuid . '.' . $key;
+
         $apikey = ApiKey::create([
-            'uuid' => 'apk-' . Str::uuid(),
+            'uuid' => $uuid,
             'user_id' => Auth::id(),
             'name' => $validated['name'],
-            'key' => 'sk-' . Str::random(64)
+            'key' => $hash
         ]);
 
         return redirect()->route('apikeys.index')
-            ->with('newApiKey', $apikey->key);
+            ->with('newApiKey', $fullKey);
     }
 
 
