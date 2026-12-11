@@ -14,23 +14,24 @@
                     :class="[route().current('playlists.index') ? 'text-blue-500' : '']">
                     Playlists
                 </Link></li>
-                <li>
-                    <Link 
+                <li><Link 
+                    :href="route('apikeys.index')"
+                    :class="[route().current('apikeys.index') ? 'text-blue-500' : '']">
+                    Clés API
+                </Link></li>
+                <li><Link 
                         v-if="!$page.props.auth.user"
                         :href="route('login')"
                         class="rounded-md px-3 py-2 text-sm font-medium">
                         Login
-                    </Link>
-                </li>
-                <li>
-                    <Link
+                </Link></li>
+                <li><Link
                         v-if="$page.props.auth.user"
                         :href="route('logout')"
                         method="post"
                         class="rounded-md px-3 py-2 text-sm font-medium">
                         Logout
-                    </Link>
-                </li>
+                </Link></li>
                 
 
             </ul>
