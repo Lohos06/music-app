@@ -30,6 +30,7 @@ export default {
             isPlaying: computed(() => this.isPlaying),
             playTrack: this.playTrack,
             nextTrack: this.nextTrack,
+            previousTrack: this.previousTrack,
             togglePlaylist: this.togglePlaylist,
             handlePlay: this.handlePlay
         };
@@ -74,6 +75,17 @@ export default {
             if (this.currentTrackUuid === null) return;
             const nextIndex = (this.currentIndex + 1) % this.player.tracks.length;
             this.playTrack(nextIndex);
+        },
+        previousTrack() {
+            if (this.player.tracks.length === 0) return;
+            if (this.audio === null) return;
+            if (this.currentTrackUuid === null) return;
+
+            const previousIndex =
+                (this.currentIndex - 1 + this.player.tracks.length)
+                % this.player.tracks.length;
+
+            this.playTrack(previousIndex);
         },
         playPlaylist() {
             if (this.player.tracks.length === 0) return;

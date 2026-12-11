@@ -13,19 +13,13 @@
                     <p class="text-sm text-gray-500 mt-1">{{ playlist.tracks.length }} morceaux dans cette playlist</p>
                 </div>
                 <div class="flex items-center gap-3">
-                    <button
-                        @click="togglePlaylist"
-                        class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors">
-                        {{ isPlaying ? '⏸ Pause' : '▶ Lecture' }}
-                    </button>
-                    <button
-                        @click="nextTrack"
-                        class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
-                        ⏭ Suivant
-                    </button>
+                    <PreviousTrackButton @click="previousTrack" />
+                    <PlayPauseButton
+                        :is-playing="isPlaying"
+                        @click="togglePlaylist"/>
+                    <NextTrackButton @click="nextTrack" />
                 </div>
             </div>
-
             <div v-if="playlist.tracks.length" class="flex flex-col gap-3">
                 <Track
                     v-for="track in playlist.tracks"
@@ -46,6 +40,9 @@
     import MusicLayout from '@/Layouts/MusicLayout.vue';
     import Track from '@/Components/Track.vue'
     import { player } from '@/player.js';
+    import PreviousTrackButton from '@/Components/PreviousTrackButton.vue';
+    import PlayPauseButton from '@/Components/PlayPauseButton.vue';
+    import NextTrackButton from '@/Components/NextTrackButton.vue';
 
     export default {
         name : 'Show',
@@ -54,9 +51,12 @@
             playlist: Object,
         },
         components: {
-            Track
+            Track,
+            PreviousTrackButton,
+            PlayPauseButton,
+            NextTrackButton
         },
-        inject: ['currentTrackUuid', 'isPlaying', 'playTrack', 'nextTrack', 'togglePlaylist', 'handlePlay'],
+        inject: ['currentTrackUuid', 'isPlaying', 'playTrack', 'nextTrack', 'previousTrack', 'togglePlaylist', 'handlePlay'],
         watch: {
             'playlist.tracks': {
                 immediate: true,
