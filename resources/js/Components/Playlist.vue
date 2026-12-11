@@ -1,10 +1,9 @@
-
 <template>
     <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-5 hover:shadow-md hover:border-gray-300 transition-all duration-200">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div class="min-w-0">
                 <h2 class="text-lg font-semibold text-gray-900 truncate">{{ playlist.title }}</h2>
-                <p class="text-sm text-gray-500 mt-1">Créée par {{ playlist.users.name }}</p>
+                <p class="text-sm text-gray-500">{{ playlist.tracks_count }} musique(s)</p>
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
                 <Link

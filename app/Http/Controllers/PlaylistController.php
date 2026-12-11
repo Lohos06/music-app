@@ -2,20 +2,21 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\ApiKey;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use App\Models\Track;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use App\Models\Playlist;
-use App\Models\User;
 
 class PlaylistController extends Controller
 {
     public function index()
     {
-        $playlists = Playlist::with('users')->get();
+        $playlists = Playlist::where('user_id', Auth::id())
+            ->withCount('tracks')
+            ->get();
+
         return Inertia::render('PlayLists/Index', [
             'playlists' => $playlists,
         ]);
