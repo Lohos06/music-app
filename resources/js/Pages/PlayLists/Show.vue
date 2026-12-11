@@ -1,26 +1,42 @@
 <template>
-    <div>
-        <h1>{{ playlist.title }}</h1>
-        <div class="bg-white rounded shadow p-4">
-            {{ playlist.title }} - {{ playlist.users.name }}
-            <div class="mt-4">
+    <div class="max-w-5xl mx-auto px-6 py-10">
+        <div class="mb-8">
+            <p class="text-sm font-medium text-indigo-600 mb-1">BIBLIOTHÈQUE MUSICALE</p>
+            <h1 class="text-3xl font-bold text-gray-900 tracking-tight">{{ playlist.title }}</h1>
+            <p class="text-gray-500 mt-2">Créée par {{ playlist.users.name }}</p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
                 <div>
-                    <h3 class="text-md font-semibold mb-2">Tracks:</h3>
-                    <button @click="togglePlaylist">
+                    <h2 class="text-xl font-semibold text-gray-900">Morceaux</h2>
+                    <p class="text-sm text-gray-500 mt-1">{{ playlist.tracks.length }} morceaux dans cette playlist</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button
+                        @click="togglePlaylist"
+                        class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors">
                         {{ isPlaying ? '⏸ Pause' : '▶ Lecture' }}
                     </button>
-                    <button @click="nextTrack">
+                    <button
+                        @click="nextTrack"
+                        class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
                         ⏭ Suivant
                     </button>
                 </div>
-                <ul>
-                    <li v-for="track in playlist.tracks" :key="track.uuid">
-                        <Track
-                            :track="track"
-                            @play="handlePlay"
-                        />
-                    </li>
-                </ul>
+            </div>
+
+            <div v-if="playlist.tracks.length" class="flex flex-col gap-3">
+                <Track
+                    v-for="track in playlist.tracks"
+                    :key="track.uuid"
+                    :track="track"
+                    @play="handlePlay"
+                />
+            </div>
+
+            <div v-else class="text-center py-10 text-gray-500">
+                Cette playlist ne contient aucun morceau pour le moment.
             </div>
         </div>
     </div>

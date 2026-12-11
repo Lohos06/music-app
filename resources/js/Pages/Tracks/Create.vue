@@ -1,63 +1,24 @@
 <template>
-    <div>
-        <form @submit.prevent="submit()" class="flex flex-col gap-4">
-            <div class="grid grid-cols-2 gap-4">
-                <div>
-                    <label for="title">Titre</label>
-                    <input 
-                        id="title" 
-                        v-model="form.title" 
-                        type="text" 
-                        required 
-                        :class="{ 'border-red-500': form.errors.title }"
-                        class="w-full border rounded px-3 py-2"
-                    >
-                    <div class="text-red-500 text-sm">{{ form.errors.title }}</div>
-                </div>
-                <div>
-                    <label for="artist">Artiste</label>
-                    <input id="artist" v-model="form.artist" type="text" required class="w-full border rounded px-3 py-2">
-                </div>
-            </div>
-
-            <div>
-                <label for="music">Fichier audio</label>
-                <input id="music" type="file" accept="audio/*" @input="form.music = $event.target.files[0]" required>
-            </div>
-
-            <div>
-                <label for="image">Pochette</label>
-                <input id="image" type="file" accept="image/*" @input="form.image = $event.target.files[0]">
-            </div>
-
-            <button type="submit" class="px-4 py-2 bg-black text-white rounded">Ajouter le morceau</button>
-        </form>
+    <div class="max-w-3xl mx-auto px-6 py-10">
+        <div class="mb-8">
+            <p class="text-sm font-medium text-indigo-600 mb-1">BIBLIOTHÈQUE MUSICALE</p>
+            <h1 class="text-3xl font-bold text-gray-900">Ajouter une musique</h1>
+            <p class="text-gray-500 mt-2">Ajoutez un nouveau morceau à la bibliothèque.</p>
+        </div>
+        <TrackForm
+            submit-label="Ajouter le morceau"
+            mode="create"/>
     </div>
 </template>
 
 <script>
-    import { useForm } from '@inertiajs/vue3'
-    import MusicLayout from '@/Layouts/MusicLayout.vue'
+import MusicLayout from '@/Layouts/MusicLayout.vue'
+import TrackForm from '@/Components/TrackForm.vue'
 
-    export default {
-        name: 'Create',
-        layout: MusicLayout,
+export default {
+    name: 'Create',
+    layout: MusicLayout,
 
-        data() {
-            return {
-                form: this.$inertia.form({
-                    title: '',
-                    artist: '',
-                    music: null,
-                    image: null,
-                })
-            }
-        },
-
-        methods: {
-            submit() {
-                this.form.post(route('tracks.store'))
-            }
-        }
-    }
+    components: { TrackForm },
+}
 </script>

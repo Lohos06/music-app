@@ -1,68 +1,30 @@
+
 <template>
-    <div>
-        <h1>Modifier le Morceau - {{ track.title }}</h1>
-        <form @submit.prevent="submit()" class="flex flex-col gap-4">
-            <div class="grid grid-cols-2 gap-4">
-                <div>
-                    <label for="title">Titre</label>
-                    <input 
-                        id="title" 
-                        v-model="form.title" 
-                        type="text" 
-                        required 
-                        :class="{ 'border-red-500': form.errors.title }"
-                        class="w-full border rounded px-3 py-2"
-                    >
-                    <div class="text-red-500 text-sm">{{ form.errors.title }}</div>
-                </div>
-                <div>
-                    <label for="artist">Artiste</label>
-                    <input id="artist" v-model="form.artist" type="text" required class="w-full border rounded px-3 py-2">
-                </div>
-            </div>
-
-            <div>
-                <label for="music">Fichier audio</label>
-                <input id="music" type="file" accept="audio/*" @input="form.music = $event.target.files[0]">
-            </div>
-
-            <div>
-                <label for="image">Pochette</label>
-                <input id="image" type="file" accept="image/*" @input="form.image = $event.target.files[0]">
-            </div>
-
-            <button type="submit" class="px-4 py-2 bg-black text-white rounded">Modifier le morceau</button>
-        </form>
+    <div class="max-w-3xl mx-auto px-6 py-10">
+        <div class="mb-8">
+            <p class="text-sm font-medium text-indigo-600 mb-1">BIBLIOTHÈQUE MUSICALE</p>
+            <h1 class="text-3xl font-bold text-gray-900">Modifier une musique</h1>
+            <p class="text-gray-500 mt-2">Modifiez les informations de {{ track.title }}.</p>
+        </div>
+        <TrackForm
+            :track="track"
+            submit-label="Enregistrer les modifications"
+            mode="edit"/>
     </div>
 </template>
 
 <script>
-    import { useForm } from '@inertiajs/vue3'
-    import MusicLayout from '@/Layouts/MusicLayout.vue'
+import MusicLayout from '@/Layouts/MusicLayout.vue'
+import TrackForm from '@/Components/TrackForm.vue'
 
-    export default {
-        name: 'Edit',
-        layouy: MusicLayout,
+export default {
+    name: 'Edit',
+    layout: MusicLayout,
 
-        props: {
-            track: Object
-        },
+    components: { TrackForm },
 
-        data() {
-            return {
-                form: this.$inertia.form({
-                    title: this.track.title,
-                    artist: this.track.artist,
-                    music: null,
-                    image: null,
-                })
-            }
-        },
-
-        methods: {
-            submit() {
-                this.form.put(route('tracks.update', this.track))
-            }
-        }
-    }
+    props: {
+        track: Object,
+    },
+}
 </script>

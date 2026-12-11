@@ -3,7 +3,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
             <div>
                 <p class="text-sm font-medium text-indigo-600 mb-1">BIBLIOTHÈQUE MUSICALE</p>
-                <h1 class="text-3xl font-bold text-gray-900 tracking-tight">Mes musiques</h1>
+                <h1 class="text-3xl font-bold text-gray-900 tracking-tight">Musiques</h1>
                 <p class="text-gray-500 mt-2">Retrouvez et écoutez vos morceaux préférés.</p>
             </div>
             <Link
